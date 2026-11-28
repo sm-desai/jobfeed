@@ -76,6 +76,7 @@ def test_missing_or_garbled_next_data():
     assert rippling.board_page(None) is None
     assert rippling.board_page({"props": {"pageProps": {}}}) is None
     assert rippling.company_name(None, "fallback") == "fallback"
+    assert rippling.company_name(board([], 0, 1, company="  "), "slug") == "slug"
 
 
 def test_group_items_collapses_job_x_location():

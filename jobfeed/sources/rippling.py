@@ -56,7 +56,8 @@ def board_page(data: Optional[dict]) -> Optional[dict]:
 
 def company_name(data: Optional[dict], fallback: str) -> str:
     try:
-        return data["props"]["pageProps"]["apiData"]["jobBoard"]["companyName"] or fallback
+        name = data["props"]["pageProps"]["apiData"]["jobBoard"]["companyName"]
+        return (name or "").strip() or fallback
     except (KeyError, TypeError):
         return fallback
 
