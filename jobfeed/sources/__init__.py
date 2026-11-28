@@ -1,9 +1,9 @@
 """Source registry + optional target-CSV loader.
 
 FEED_SOURCES (Adzuna/Remotive/RemoteOK) need no company list — they're queried
-by your profession. ATS_SOURCES (Greenhouse/Ashby/Lever) poll specific company
-boards listed in targets.csv (company,ats,token); if you don't have one, leave
-those sources disabled in config.yaml."""
+by your profession. ATS_SOURCES (Greenhouse/Ashby/Lever/Rippling) poll specific
+company boards listed in targets.csv (company,ats,token); if you don't have one,
+leave those sources disabled in config.yaml."""
 from __future__ import annotations
 
 import csv
@@ -11,9 +11,10 @@ import os
 from collections import defaultdict
 from typing import Dict, List, Optional
 
-from . import adzuna, ashby, greenhouse, lever, remoteok, remotive
+from . import adzuna, ashby, greenhouse, lever, remoteok, remotive, rippling
 
-ATS_SOURCES = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby}
+ATS_SOURCES = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby,
+               "rippling": rippling}
 FEED_SOURCES = {"adzuna": adzuna, "remotive": remotive, "remoteok": remoteok}
 
 

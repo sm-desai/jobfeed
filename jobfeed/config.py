@@ -85,6 +85,7 @@ class Config:
             "greenhouse": s.get("greenhouse", False),
             "ashby": s.get("ashby", False),
             "lever": s.get("lever", False),
+            "rippling": s.get("rippling", False),
         }
 
 

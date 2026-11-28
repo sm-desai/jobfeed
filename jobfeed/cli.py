@@ -91,6 +91,7 @@ sources:
   greenhouse: false
   ashby: false
   lever: false
+  rippling: false
 """
 
 

@@ -98,16 +98,36 @@ Run it every morning with `cron` (macOS/Linux). `crontab -e` and add:
 ## Advanced: company ATS boards
 
 `Adzuna + Remotive + RemoteOK` need no company list. To also poll specific
-company boards, set `greenhouse`/`ashby`/`lever` to `true` in `config.yaml` and
-drop a `targets.csv` next to `jf.py`:
+company boards, set `greenhouse`/`ashby`/`lever`/`rippling` to `true` in
+`config.yaml` and drop a `targets.csv` next to `jf.py`:
 
 ```csv
 company,ats,token
 Acme,greenhouse,acme
 Globex,ashby,globex
+Initech,rippling,initech
 ```
 
-The `token` is the board slug (e.g. `boards.greenhouse.io/<token>`).
+The `token` is the board slug from the board's URL:
+
+| ATS | board URL |
+|---|---|
+| Greenhouse | `boards.greenhouse.io/<token>` |
+| Ashby | `jobs.ashbyhq.com/<token>` |
+| Lever | `jobs.lever.co/<token>` |
+| Rippling | `ats.rippling.com/<token>/jobs` |
+
+Rippling has no JSON API, so jobfeed reads the data the board page already
+embeds; it pulls every page, and fetches each matching job's own page for its
+description, posting date and pay range.
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+They run offline against fixtures that mirror the real API shapes.
 
 ## Data & privacy
 
